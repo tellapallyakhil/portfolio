@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tellapalli Akhil Kumar · Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="color-scheme" content="dark light">
+</head>
+<body>
+    <div id="cursor"></div>
+    <div id="progress"></div>
+    <div id="transition"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <canvas id="webgl" class="webgl-bg" aria-hidden="true"></canvas>
+    <div id="paw-trails" aria-hidden="true"></div>
+    <div id="pet" aria-hidden="true">
+        <svg class="dog" viewBox="0 0 120 90" width="120" height="90" role="img" aria-label="companion dog">
+            <defs>
+                <filter id="dogShadow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+                    <feOffset dy="2"/>
+                    <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .25 0"/>
+                    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+            </defs>
+            <g class="dog-root" filter="url(#dogShadow)">
+                <g class="tail" transform="translate(18,45)">
+                    <path d="M0 0 C 12 -6, 20 -2, 28 -8" stroke="#3a2b1f" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </g>
+                <g class="body" transform="translate(20,28)">
+                    <rect x="0" y="0" rx="12" ry="12" width="62" height="40" fill="#6e5846"/>
+                </g>
+                <g class="leg back" transform="translate(34,62)"><rect x="0" y="0" width="10" height="16" rx="4" fill="#5d4a3b"/></g>
+                <g class="leg front" transform="translate(64,62)"><rect x="0" y="0" width="10" height="16" rx="4" fill="#5d4a3b"/></g>
+                <g class="head" transform="translate(70,22)">
+                    <rect x="0" y="0" rx="10" ry="10" width="36" height="30" fill="#6e5846"/>
+                    <circle class="eye left" cx="11" cy="12" r="2.4" fill="#0e0e0e"/>
+                    <circle class="eye right" cx="24" cy="12" r="2.4" fill="#0e0e0e"/>
+                    <rect class="blink left" x="9" y="10" width="5" height="0.1" fill="#0e0e0e"/>
+                    <rect class="blink right" x="22" y="10" width="5" height="0.1" fill="#0e0e0e"/>
+                    <path class="ear left" d="M6 -4 L14 2 L8 6 Z" fill="#5d4a3b"/>
+                    <path class="ear right" d="M28 -4 L20 2 L26 6 Z" fill="#5d4a3b"/>
+                    <rect class="snout" x="12" y="16" rx="6" ry="6" width="12" height="9" fill="#8b6f58"/>
+                    <circle class="nose" cx="18" cy="18" r="2" fill="#0e0e0e"/>
+                    <rect class="collar" x="0" y="26" width="36" height="5" rx="3" fill="#7c5cff"/>
+                    <circle class="tag" cx="18" cy="33" r="3" fill="#ffd166"/>
+                </g>
+            </g>
+        </svg>
+        <div class="pet-shadow"></div>
+        <div class="pet-bubble" role="status" aria-live="polite">Namaste, welcome to Akhil's portfolio</div>
+    </div>
+    <div class="spotlight" aria-hidden="true"></div>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="logo" href="#">Tellapalli Akhil Kumar</a>
+            <div class="nav-links">
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <a href="#contact" class="btn magnet">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="blob" aria-hidden="true"></div>
+            <div class="hero-layers" aria-hidden="true">
+                <span class="layer l1" data-depth="0.15"></span>
+                <span class="layer l2" data-depth="0.3"></span>
+                <span class="layer l3" data-depth="0.6"></span>
+            </div>
+            <div class="hero-inner">
+                <h1 class="title" aria-label="Tellapalli Akhil Kumar">
+                    <span class="split">Tellapalli</span>
+                    <span class="split">Akhil</span>
+                    <span class="split">Kumar</span>
+                </h1>
+                <p class="subtitle">Motivated CS undergrad (IoT, Java, Linux, Python). Passionate about learning, problem‑solving, and building practical solutions.</p>
+                <div class="cta-row">
+                    <a href="#work" class="btn primary magnet">See Projects</a>
+                    <a href="#about" class="btn ghost">About Me</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="work" class="section tiltable" data-theme="teal">
+            <h2 class="section-title">Projects</h2>
+            <div class="grid projects">
+                <article class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1580281657527-47f249e8f3a0?w=900&q=80&auto=format&fit=crop" alt="PulseGuard IoT heart rate monitoring">
+                    <div class="card-body">
+                        <h3>PulseGuard: IoT Health Monitoring</h3>
+                        <p>Real-time heart rate monitor using IoT; Twilio for alerts, ThingSpeak for data storage.</p>
+                    </div>
+                </article>
+                <article class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?w=900&q=80&auto=format&fit=crop" alt="Inventory demand forecasting">
+                    <div class="card-body">
+                        <h3>Inventory Demand Forecasting</h3>
+                        <p>ML model to predict inventory demand; improved stock efficiency by ~20%.</p>
+                    </div>
+                </article>
+                <article class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=900&q=80&auto=format&fit=crop" alt="Java library management system">
+                    <div class="card-body">
+                        <h3>Library Management System (Java)</h3>
+                        <p>OOP-based Java application for managing book transactions efficiently.</p>
+                    </div>
+                </article>
+                <article class="card reveal">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80&auto=format&fit=crop" alt="Cybersecurity information gathering tool">
+                    <div class="card-body">
+                        <h3>Cybersecurity Analysis Tool</h3>
+                        <p>Information gathering tool built during an industrial cybersecurity program.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="about" class="section alt tiltable" data-theme="rose">
+            <div class="split-cols">
+                <div>
+                    <h2 class="section-title">About</h2>
+                    <p>A highly motivated and adaptable individual with a strong passion for learning and problem‑solving. Proficient in Java with in‑depth knowledge of IoT and a solid foundation in Linux and Python. Quick to adapt to new technologies and environments, with a commitment to continuous skill enhancement and practical application.</p>
+                    <div style="margin-top:14px;color:var(--muted)">
+                        <div>📞 +91 6301688891</div>
+                        <div>✉️ tellapallyakhil89@gmail.com</div>
+                        <div>🔗 LinkedIn: <a href="https://www.linkedin.com/in/tellapally-akhil-kumar-188a0028a" target="_blank" rel="noreferrer">tellapally-akhil-kumar-188a0028a</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section tiltable" data-theme="violet">
+            <h2 class="section-title">Skills</h2>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+                <article class="card reveal"><div class="card-body"><h3>Programming</h3><p>C, Java, Python, SQL</p></div></article>
+                <article class="card reveal"><div class="card-body"><h3>Operating Systems</h3><p>Linux (Basics)</p></div></article>
+                <article class="card reveal"><div class="card-body"><h3>Soft Skills</h3><p>Leadership, Communication, Decision Making, Teamwork</p></div></article>
+            </div>
+            <div class="marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span>Java</span>
+                    <span>IoT</span>
+                    <span>Linux</span>
+                    <span>Python</span>
+                    <span>SQL</span>
+                    <span>Problem Solving</span>
+                    <span>Teamwork</span>
+                    <span>Communication</span>
+                    <span>Java</span>
+                    <span>IoT</span>
+                    <span>Linux</span>
+                    <span>Python</span>
+                    <span>SQL</span>
+                    <span>Problem Solving</span>
+                    <span>Teamwork</span>
+                    <span>Communication</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="section alt tiltable" data-theme="teal">
+            <h2 class="section-title">Education</h2>
+            <div class="grid" style="grid-template-columns: 1fr; gap: 12px;">
+                <article class="card reveal"><div class="card-body"><h3>Kalasalingam Academy of Research and Education</h3><p>B.Tech in Computer Science • 2023–2027 • CGPA: 8.79 (up to 3rd Semester) • Tamil Nadu, India</p></div></article>
+                <article class="card reveal"><div class="card-body"><h3>Alphores Junior College</h3><p>Higher Secondary Education • 2021–2023 • Marks: 916/1000 • Warangal, India</p></div></article>
+                <article class="card reveal"><div class="card-body"><h3>St. Peter’s Edu School</h3><p>Secondary School • 2012–2021 • Marks: 282/500 • Warangal, India</p></div></article>
+            </div>
+        </section>
+
+        <section id="certifications" class="section tiltable" data-theme="rose">
+            <h2 class="section-title">Certifications</h2>
+            <div class="grid" style="grid-template-columns: 1fr; gap: 12px;">
+                <article class="card reveal"><div class="card-body"><p>Oracle Cloud Foundations: Certified Associate (2023)</p></div></article>
+                <article class="card reveal"><div class="card-body"><p>IEEE SPAx Codeathon: Unstop (Jan 2025)</p></div></article>
+                <article class="card reveal"><div class="card-body"><p>Cybersecurity & Ethical Hacking: IIT Bhubaneswar (March 2024)</p></div></article>
+            </div>
+        </section>
+
+        <section id="achievements" class="section alt tiltable" data-theme="violet">
+            <h2 class="section-title">Achievements</h2>
+            <div class="grid" style="grid-template-columns: 1fr; gap: 12px;">
+                <article class="card reveal"><div class="card-body"><p>Academic Excellence: 916/1000 in Higher Secondary.</p></div></article>
+                <article class="card reveal"><div class="card-body"><p>IoT Innovation: Implemented IoT‑based healthcare solutions.</p></div></article>
+                <article class="card reveal"><div class="card-body"><p>Cybersecurity Certification: IIT Bhubaneswar.</p></div></article>
+                <article class="card reveal"><div class="card-body"><p>CGPA: 8.79 up to 3rd semester in B.Tech.</p></div></article>
+                <article class="card reveal"><div class="card-body"><p>Coding Competition: Top 10% in IEEE SPAx Codeathon.</p></div></article>
+            </div>
+        </section>
+
+        <section id="languages" class="section tiltable" data-theme="teal">
+            <h2 class="section-title">Languages</h2>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                <article class="card reveal"><div class="card-body"><h3>English</h3><p>Fluent</p></div></article>
+                <article class="card reveal"><div class="card-body"><h3>Telugu</h3><p>Native</p></div></article>
+                <article class="card reveal"><div class="card-body"><h3>Hindi</h3><p>Intermediate</p></div></article>
+            </div>
+        </section>
+
+        
+
+        <section id="contact" class="section tiltable" data-theme="rose">
+            <h2 class="section-title">Let’s build something</h2>
+            <form class="contact-form" action="#" method="post" onsubmit="return false;">
+                <input type="text" name="name" placeholder="Your name" required>
+                <input type="email" name="email" placeholder="Email address" required>
+                <textarea name="message" rows="4" placeholder="Project details"></textarea>
+                <button class="btn primary magnet" type="submit">Send</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <small>© <span id="year"></span> Tellapalli Akhil Kumar. All rights reserved.</small>
+    </footer>
+
+    <script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/three@0.160.1/build/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
