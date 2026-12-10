@@ -6,6 +6,9 @@ import {
   useInView,
   AnimatePresence,
 } from "framer-motion";
+import BlueprintRevealPhoto from "@/components/BlueprintRevealPhoto";
+import SpiderWebCorners from "@/components/SpiderWebCorners";
+import GitHubRepos from "@/components/GitHubRepos";
 
 /* ═══════════════════════════════════
    📋  RESUME DATA
@@ -133,10 +136,10 @@ const Preloader = ({ onComplete }: { onComplete: () => void }) => {
   }, [onComplete]);
 
   return (
-    <motion.div className="fixed inset-0 z-[1000] flex flex-col items-center justify-center" style={{ background: "#141211" }} exit={{ opacity: 0, transition: { duration: 0.4 } }}>
-      <p className="text-xs font-semibold mb-4" style={{ color: "#c9a96e", letterSpacing: "0.2em" }}>AKHIL KUMAR</p>
-      <div className="w-40 h-px overflow-hidden" style={{ background: "rgba(201,169,110,0.12)" }}>
-        <motion.div className="h-full" style={{ background: "#c9a96e", width: `${pct}%` }} />
+    <motion.div className="fixed inset-0 z-[1000] flex flex-col items-center justify-center" style={{ background: "#080a10" }} exit={{ opacity: 0, transition: { duration: 0.4 } }}>
+      <p className="text-xs font-semibold mb-4" style={{ color: "#ef4444", letterSpacing: "0.2em" }}>AKHIL KUMAR</p>
+      <div className="w-40 h-px overflow-hidden" style={{ background: "rgba(59,130,246,0.22)" }}>
+        <motion.div className="h-full" style={{ background: "#ef4444", width: `${pct}%` }} />
       </div>
     </motion.div>
   );
@@ -153,7 +156,7 @@ export default function Home() {
 
   useEffect(() => {
     const onScroll = () => {
-      for (const id of ["home", "education", "experience", "projects", "skills", "contact"]) {
+      for (const id of ["home", "education", "experience", "projects", "repositories", "skills", "contact"]) {
         const el = document.getElementById(id);
         if (el) { const r = el.getBoundingClientRect(); if (r.top <= 200 && r.bottom > 200) { setActive(id); break; } }
       }
@@ -173,6 +176,7 @@ export default function Home() {
     { label: "Education", href: "#education" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
+    { label: "GitHub", href: "#repositories" },
     { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ];
@@ -184,6 +188,7 @@ export default function Home() {
     <>
       <AnimatePresence>{loading && <Preloader onComplete={() => setLoading(false)} />}</AnimatePresence>
       <div className="ambient" />
+      <SpiderWebCorners />
 
       {!loading && (
         <>
@@ -234,10 +239,7 @@ export default function Home() {
               </motion.div>
 
               <motion.div className="hero-right" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.35 }}>
-                <div className="hero-photo-wrap">
-                  <img src="/profile.jpeg" alt="Tellapalli Akhil Kumar" className="hero-photo" />
-                  <div className="hero-photo-border" />
-                </div>
+                <BlueprintRevealPhoto src="/profile.jpeg" alt="Tellapalli Akhil Kumar" />
                 <p className="hero-bio">
                   B.Tech Computer Science (AI &amp; ML) student passionate about building
                   intelligent systems that bridge high-performance ML pipelines and intuitive
@@ -359,6 +361,16 @@ export default function Home() {
                     <p className="proj-period">{p.period}</p>
                   </div>
                 ))}
+              </motion.div>
+            </Reveal>
+
+            {/* ── GITHUB REPOSITORIES ── */}
+            <div className="sep"><div className="sep-line" /></div>
+            <Reveal id="repositories">
+              <motion.p className="section-eyebrow" variants={fadeUp} custom={0}>Open Source</motion.p>
+              <motion.h2 className="section-heading" variants={fadeUp} custom={1}>GitHub <span className="dim">Repositories</span></motion.h2>
+              <motion.div variants={fadeUp} custom={2}>
+                <GitHubRepos />
               </motion.div>
             </Reveal>
 
